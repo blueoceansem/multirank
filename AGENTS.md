@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Mount advertising tracking once in the root through the shared consent module; a persisted withdrawal reloads the document to remove arbitrary GTM tags.
+- Keep Google consent defaults before tag loading, and gate both GTM and Meta on advertising permission; analytics acceptance alone must never enable ads.
+- Keep the privacy disclosure and permanent cookie settings accessible on all routes so visitors can review and withdraw choices.

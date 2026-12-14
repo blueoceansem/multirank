@@ -58,3 +58,22 @@ describe('Advertising permission', () => {
     expect(await permission).toBe(false);
   });
 });
+it('installs GTM once after advertising permission and leaves Meta to the container', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(`h=${location.hostname}\nloc=DE\n`)));
+  const c = await consent();
+  const { startTracking } = await import('@/lib/tracking');
+  const stop = startTracking();
+  try {
+    expect(document.getElementById('multirank-gtm')).toBeNull();
+    c.saveChoices({ advertising: 'granted' });
+    await vi.waitFor(() => expect(document.querySelectorAll('#multirank-gtm')).toHaveLength(1));
+    c.saveChoices({ advertising: 'granted' });
+    await Promise.resolve();
+    expect(document.querySelectorAll('#multirank-gtm')).toHaveLength(1);
+    expect(document.getElementById('multirank-meta')).toBeNull();
+    expect(window.fbq).toBeUndefined();
+  } finally {
+    stop();
+    document.getElementById('multirank-gtm')?.remove();
+  }
+});
